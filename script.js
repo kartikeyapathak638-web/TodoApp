@@ -11,15 +11,7 @@ const cancelBtn = document.querySelector("#cancelEdit");
 let isEdit = null;
 
 
-let todos=[{
-  id: Date.now(),
-  title:"go to gym",
-  isCompleted: true,
-},{
-  id: Date.now() +2,
-  title:"Roj Nahao",
-  isCompleted: false,
-}]
+let todos= JSON.parse(localStorage.getItem("todos")) || []
 
 todoForm.addEventListener("submit",(e)=>{
   e.preventDefault();
@@ -45,6 +37,8 @@ todoForm.addEventListener("submit",(e)=>{
    editBtn.textContent = "Add";
    isEdit = null;
 
+   localStorage.setItem("todos",JSON.stringify(todos))
+
   }
   else{
  let newTodo={
@@ -53,7 +47,8 @@ todoForm.addEventListener("submit",(e)=>{
   isCompleted: false,
   }
 
-  todos.push(newTodo)}
+  todos.push(newTodo)
+   localStorage.setItem("todos",JSON.stringify(todos))}
 
  
    renderTodo()
@@ -125,6 +120,7 @@ todoList.addEventListener("click",(e)=>{
 
       return todo;
     }) 
+    localStorage.setItem("todos",JSON.stringify(todos))
     console.log(todos);
   }
     
@@ -145,8 +141,11 @@ function deleteTodo(e,id){
     if(todo.id != Number(id)){
       return todo
     }
-  })
+  }
+  
+  )
   console.log(todos);
+  localStorage.setItem("todos",JSON.stringify(todos))
 }
 
 function editTodo(id){
@@ -156,8 +155,10 @@ function editTodo(id){
         console.log(todo);
         return todo;
       }
+
      
 })
+
 todoInput.value = currentTodos.title;
 editBtn.innerText = "Update";
 cancelBtn.classList.remove("hidden")
